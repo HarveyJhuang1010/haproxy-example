@@ -1,0 +1,5 @@
+- hosts: dt-dev-haproxy-hosts
+  remote_user: root
+
+  roles:
+  - service-maintainess

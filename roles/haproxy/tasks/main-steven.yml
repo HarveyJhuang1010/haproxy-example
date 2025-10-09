@@ -1,0 +1,60 @@
+---
+#- include: install.yml
+
+- name: "創建目錄/temp"
+  file:
+    path: "/temp"
+    state: directory
+    mode: 0755
+
+- name: "獲取當下時間"
+  shell: "date +'%Y-%m-%d_%H:%M:%S'"
+  register: time
+
+- name: "git pull同步憑證"
+  shell: "cd /root/ssl-certificate ; git pull -v"
+
+- name: "更新憑證"
+  shell: "cp -f /dt/haproxy/ /root/dt-dev-haproxy/roles/haproxy/files/certs"
+
+#- name: "更新配置檔ha:proxy.cfg"
+#  template:
+#    src: "{{ item.src }}"
+#    dest: "{{ item.dest }}"
+#  with_items:
+#  - { src: 'haproxy.cfg', dest: "{{ srv_conf_dir }}", backup: true }
+
+#- name: "更新憑證檔"
+#  synchronize:
+#    src: "{{ item.src }}"
+#    dest: "/etc/haproxy/certs/"
+#    delete: yes
+#  with_items:
+#  - src: certs/
+
+#- name: "配置檔驗證..."
+#  shell: "haproxy -c -V -f {{ srv_conf_dir }}/haproxy.cfg > /tmp/haproxy_validate.log"
+
+#- name: "將驗證資訊保存至data變數中..."
+#  shell: cat "/tmp/haproxy_validate.log"
+#  register: data
+
+#- name: "顯示配置檔驗證訊息..."
+#  debug:
+#    var: data.stdout
+
+#- name: "配置檔haproxy.cfg驗證錯誤"
+#  fail:
+#    msg: "請確認 haproxy.cfg 是否正確..."
+#  when: '"valid" not in data.stdout'
+
+#- name: "配置檔驗證OK，重啟haproxy服務..."
+#  service:
+#    name: haproxy.service
+#    state: restarted
+#    enabled: yes
+#  when: '"valid" in data.stdout'
+
+#- name: "等待5秒鐘..."
+#  pause:
+#    seconds: 5

@@ -1,0 +1,6 @@
+- hosts: dt-dev-haproxy-hosts
+  serial: "100%"
+  gather_facts: no
+
+  roles:
+  - haproxy
